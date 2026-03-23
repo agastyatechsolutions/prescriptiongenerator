@@ -1,0 +1,25 @@
+<odoo>
+    <record id="action_report_auto_presciption_generation_full" model="ir.actions.report">
+        <field name="name">Print Prescription</field>
+        <field name="model">clinic.prescription</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">auto_presciption_generation_full.report_prescription_blank</field>
+        <field name="report_file">auto_presciption_generation_full.report_prescription_blank</field>
+        <field name="print_report_name">'Prescription_' + object.patient_id.name</field>
+        <field name="binding_model_id" ref="model_clinic_prescription"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+    <record id="action_report_clinic_receipt" model="ir.actions.report">
+        <field name="name">Print Receipt</field>
+        <field name="model">clinic.receipt</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">auto_presciption_generation_full.clinic_receipt_template</field>
+        <field name="report_file">auto_presciption_generation_full.clinic_receipt_template</field>
+        <field name="print_report_name">'Receipt' + object.patient_id.name</field>
+        <field name="binding_model_id" ref="model_clinic_receipt"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,109 @@
+<odoo>
+    <template id="clinic_receipt_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-foreach="docs" t-as="o">
+                 <div class="row" style="border-bottom:1px solid #ccc; padding-bottom:1px;">
+                     <div class="col-2">
+                         <img t-att-src="'/auto_presciption_generation_full/static/src/img/deshmukh_hospital_logo.png'"
+                             style="max-height:150px;" alt="Logo" />
+                     </div>
+                     <div class="col-10 text-right">
+                        <h1><span t-field="o.doctor_id.hospital_name"/></h1>
+                        <h5><span t-field="o.doctor_id.hospital_address"/></h5>
+                     </div>
+                 </div>
+                 <div class="text-left" style="text-align:right;">
+                 <p><strong>Phone:</strong><span t-field="o.doctor_id.phone"/></p>
+                 </div>
+                 <div class="text-center"><strong>Receipt</strong></div>
+                <div style="margin-top:15px;">
+                    <p><strong>Receipt No:</strong> <span t-esc="o.receipt_no"/></p>
+                    <p><strong>Patient Name:</strong> <span style="display:inline-block; width:200px;" t-esc="o.patient_id.name"/>
+                    <strong>Reg No:</strong> <span style="display:inline-block; width:100px;" t-esc="o.doctor_id.reg_number"/>
+                    <strong>Cell No:</strong> <span style="display:inline-block; width:100px;" t-esc="o.patient_id.phone"/>
+                    <strong>Age:</strong> <span t-esc="o.patient_id.age"/></p>
+                </div>
+                <div style="border-top:1px solid #ccc; padding-top:5px;">
+                    <div class="text-center"><strong>Receipt Details</strong></div>
+                </div>
+
+<!--                    Table for receipt deatails-->
+                <table style="width:100%; margin-top:20px; border:1px solid #000; border-collapse: collapse;">
+                    <thead>
+                        <tr>
+                            <th style="border:1px solid #000; padding:5px;">Description</th>
+                            <th style="border:1px solid #000; padding:5px;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border:1px solid #000; padding:5px;"><span t-field="o.doctor_id.name"/></td>
+                            <td style="border:1px solid #000; padding:5px; text-align:right;">
+                                <span t-esc="o.amount"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td style="border:1px solid #000; padding:5px;"><strong>Payable Amount</strong></td>
+                            <td style="border:1px solid #000; padding:5px; text-align:right;">
+                                <span t-esc="o.amount"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div style="border-top:1px solid #ccc; padding-top:5px;">
+                    <div class="text-center"><strong>Payment History</strong></div>
+                </div>
+
+<!--                    Table for payment mode-->
+                <table style="width:100%; margin-top:20px; border:1px solid #000; border-collapse: collapse;">
+                    <thead>
+                        <tr>
+                            <th style="border:1px solid #000; padding:5px;">Payment Mode</th>
+                            <th style="border:1px solid #000; padding:5px;">Amount</th>
+                            <th style="border:1px solid #000; padding:5px;">Date(yyyy-mm-dd)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border:1px solid #000; padding:5px;"><span t-field="o.payment_mode"/></td>
+                            <td style="border:1px solid #000; padding:5px;">
+                                <span t-esc="o.amount"/>
+                            </td>
+                            <td style="border:1px solid #000; padding:5px;"><span t-esc="o.date"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row">
+                    <div class="col-6" style="text-align:left;">
+                        <div style="position: relative; width: 300px; height: 150px; margin-top:20px;">
+                            <!-- Stamp -->
+                            <span class="text-right mt-3">Doctor’s Signature</span>
+                                    <t t-if="o.doctor_id.signature">
+                                        <img t-att-src="image_data_uri(o.doctor_id.signature)"
+                                             style="position: absolute; top: 0px; left: 0px; width: 150px;"/>
+                                    </t>
+
+                                    <t t-if="o.doctor_id.stamp">
+                                        <img t-att-src="image_data_uri(o.doctor_id.stamp)"
+                                             style="position: absolute; left: 50px; width: 150px;"/>
+                                    </t>
+                        </div>
+                    </div>
+                    <div class="col-6" style="text-align:left;">
+                        <t t-if="o.doctor_id.paid_mark">
+                            <img t-att-src="image_data_uri(o.doctor_id.paid_mark)"
+                                 style="max-height:150px; max-width:190px;"/>
+                        </t>
+                    </div>
+                </div>
+
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

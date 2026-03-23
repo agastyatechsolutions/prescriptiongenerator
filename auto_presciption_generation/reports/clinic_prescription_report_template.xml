@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="report_prescription_blank">
+    <t t-call="web.html_container">
+      <t t-call="web.external_layout">
+        <t t-foreach="docs" t-as="o">
+
+<!--            header information like logo and doctor details-->
+<!--            <div class="header">-->
+              <div class="row" style="border-bottom:1px solid #ccc; padding-bottom:1px;">
+                  <div class="col-7">
+                    <img t-att-src="'/auto_presciption_generation_full/static/src/img/logo.png'"
+                         style="max-height:170px;" alt="Logo" />
+                  </div>
+                  <div class="col-5 text-right">
+                    <h3 style="color:#1f3b72;"><span t-field="o.doctor_id.hospital_name"/></h3>
+                    <p><span t-field="o.doctor_id.name"/></p>
+                    <p><span t-field="o.doctor_id.specialization"/></p>
+                    <p><strong>Reg.No.</strong><span t-field="o.doctor_id.reg_number"/></p>
+                  </div>
+              </div>
+<!--            </div>-->
+
+<!--            Main content of patient details,diagnosis and medicine list -->
+            <div class="page">
+                <div style="margin-top:10px;">
+                  <p><strong>Patient Name:</strong> <span t-field="o.patient_id.name"/></p>
+                  <p><strong>BP:</strong> <span t-field="o.bp"/></p>
+                  <p><strong>HR:</strong> <span t-field="o.hr"/></p>
+                  <p><strong>SPO2:</strong> <span t-field="o.oxygen"/></p>
+                  <p><strong>Weight:</strong> <span t-field="o.weight"/></p>
+                  <p><strong>Diagnosis:</strong> <span t-field="o.diagnosis"/></p>
+                  <p><strong>Notes:</strong> <span t-field="o.notes"/></p>
+                </div>
+
+                            <!-- Medicines list-->
+                <h4 style="margin-top:10px; color:#d9534f;">Rx</h4>
+                <table class="table table-sm table-bordered mt-2">
+                  <thead style="background-color:#f8d7da; color:#721c24;">
+                    <tr>
+                      <th>Medicine</th>
+                      <th>Duration</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <t t-foreach="o.line_ids" t-as="line">
+                      <tr>
+                        <td><span class="text-primary" t-field="line.medicine"/></td>
+                        <td><span class="text-warning" t-field="line.duration"/></td>
+                      </tr>
+                    </t>
+                  </tbody>
+                </table>
+            </div>
+
+<!--              footer contains doctor signature and hospital address-->
+            <div style="padding-top:54px; font-size:11px; color:#555;">
+                <div class="text-right">
+                    <h4><span class="text-right mt-3">____________________</span></h4>
+                    <h4><span class="text-right mt-3">Doctor’s Signature</span></h4>
+                </div>
+                    <div style="border-top:1px solid #ccc; padding-top:4px; font-size:11px; color:#555;">
+                        <div class="text-center">
+                            <h5><span class="text-right mt-3" t-field="o.doctor_id.hospital_address"/></h5>
+                        </div>
+                    </div>
+            </div>
+
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>
+
