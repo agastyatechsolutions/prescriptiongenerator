@@ -3,6 +3,7 @@
     'version': '16.0.1.0',
     'category': 'Medical',
     'author': "Agastya Tech Solutions",
+    'website': 'https://www.agastyatechsolutions.com/',
     'summary': 'Auto Prescription and Receipt Generator for Clinic',
     'description': 'Manage Doctors, Patients, and Prescriptions details with printable templates also generates doctor receipt',
     'license': 'LGPL-3',
